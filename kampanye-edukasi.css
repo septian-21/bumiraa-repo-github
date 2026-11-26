@@ -1,0 +1,36 @@
+/* Kampanye Edukasi — halaman dokumentasi kegiatan BUMIRA */
+.campaign-page{min-height:65vh}
+.campaign-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#173f2a 0%,#28613b 58%,#527b45 100%);color:#fff;padding:94px 6% 88px}
+.campaign-hero:after{content:"";position:absolute;z-index:-1;width:440px;height:440px;border:1px solid #ffffff22;border-radius:50%;right:8%;top:-220px;box-shadow:0 0 0 42px #ffffff08,0 0 0 86px #ffffff06}
+.campaign-hero-inner{max-width:1180px;margin:0 auto}
+.campaign-kicker,.campaign-section-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#d9e9c9}
+.campaign-kicker{display:flex;align-items:center;gap:10px}
+.campaign-kicker i{width:8px;height:8px;border-radius:50%;background:#c5e98c;box-shadow:0 0 0 5px #ffffff18}
+.campaign-hero h1{font:800 clamp(42px,6vw,72px)/1.05 Manrope,sans-serif;letter-spacing:-.055em;margin:24px 0 16px;color:#fff}
+.campaign-hero h1 em{font-style:normal;color:#c5e98c}
+.campaign-hero-inner>p{max-width:650px;font-size:15px;line-height:1.85;color:#e7efe2;margin:0}
+.campaign-hero-note{display:flex;align-items:center;gap:13px;margin-top:32px;padding:14px 17px;width:max-content;max-width:100%;border:1px solid #ffffff30;border-radius:13px;background:#ffffff12}
+.campaign-hero-note>span:first-child{font-size:24px;color:#c5e98c}
+.campaign-hero-note b,.campaign-hero-note small{display:block}
+.campaign-hero-note b{font-size:12px;color:#fff}
+.campaign-hero-note small{font-size:10px;color:#d6e4d2;margin-top:3px}
+.campaign-intro,.campaign-archive{max-width:1180px;margin:0 auto;padding:70px 5.5% 20px}
+.campaign-section-kicker{color:#63834f}
+.campaign-intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start;margin-top:18px}
+.campaign-intro h2,.campaign-archive h2{font:800 clamp(30px,4vw,44px)/1.16 Manrope,sans-serif;letter-spacing:-.045em;color:#233b2c;margin:0}
+.campaign-intro h2 em,.campaign-archive h2 em{font-style:normal;color:#7da64e}
+.campaign-intro-grid>p,.campaign-archive-heading>p{font-size:14px;line-height:1.85;color:#5d6d60;margin:0}
+.campaign-archive{padding-top:65px;padding-bottom:85px}
+.campaign-archive-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:28px}
+.campaign-archive-heading h2{margin-top:13px}
+.campaign-archive-heading>p{max-width:390px;font-size:12px}
+.campaign-empty-state{min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 24px;background:rgba(249,251,245,.92);border:1px dashed #bdcdb3;border-radius:20px}
+.campaign-empty-icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:#e8f0df;color:#5d8746;font-size:28px;margin-bottom:15px}
+.campaign-empty-state h3{font:800 18px Manrope,sans-serif;color:#2d4934;margin:0 0 9px}
+.campaign-empty-state p{max-width:510px;font-size:12px;line-height:1.8;color:#718073;margin:0}
+.campaign-closing{max-width:1180px;margin:0 auto 70px;padding:22px 5.5%;display:flex;align-items:center;gap:15px;border-top:1px solid #dce5d5;border-bottom:1px solid #dce5d5}
+.campaign-closing>span{font-size:27px}
+.campaign-closing b{font:800 12px Manrope,sans-serif;color:#31583a}
+.campaign-closing p{margin:4px 0 0;font-size:11px;color:#718073}
+.nav a.active{color:#1e6537;font-weight:800}
+@media(max-width:800px){.campaign-hero{padding:76px 6% 68px}.campaign-hero:after{right:-220px}.campaign-intro,.campaign-archive{padding-left:6%;padding-right:6%}.campaign-intro-grid{grid-template-columns:1fr;gap:17px}.campaign-archive-heading{display:block}.campaign-archive-heading>p{margin-top:15px}.campaign-archive{padding-top:55px;padding-bottom:65px}.campaign-empty-state{min-height:240px;padding:30px 20px}.campaign-closing{margin-bottom:50px;padding-left:6%;padding-right:6%}}

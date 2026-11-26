@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#174c2d">
+  <meta name="description" content="BUMIRA Waste Sorting Adventure — petualangan membersihkan sungai dan memilah sampah.">
+  <title>Waste Sorting Adventure — BUMIRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <header class="game-header">
+    <a class="brand" href="../index.html">
+      <img class="brand-mark-img" src="../assets/bumira-mark.png" alt="Logo BUMIRA">
+      <span><b>BUMIRA</b><small>WASTE SORTING ADVENTURE</small></span>
+    </a>
+    <div class="header-actions"><a class="back-link" href="../index.html">← Website BUMIRA</a></div>
+  </header>
+  <main class="shell">
+    <section class="intro" id="intro">
+      <div class="eyebrow">BUMIRA MINI GAME · SINGLE PLAYER</div>
+      <h1>Jadilah penjaga sungai,<br><em>mulai petualanganmu!</em></h1>
+      <p>Jelajahi sungai permukiman desa, dekati sampah yang mengapung, ambil, lalu pilah langsung di arena permainan.</p>
+      <div class="howto">
+        <span>⌨️ <b>PC:</b> WASD / tombol panah</span>
+        <span class="desktop-howto">⇧ <b>SHIFT:</b> ambil sampah</span>
+        <span>📱 <b>HP:</b> joystick dan tombol tangan</span>
+        <span>🍃 Ambil lalu pilih kategori sampah</span>
+      </div>
+      <button class="primary-btn" id="startBtn">Mulai Petualangan <span>→</span></button>
+      <div class="intro-note">🎵 Musik suasana alam dan efek suara aktif setelah permainan dimulai.</div>
+    </section>
+
+    <section class="game-panel" id="gamePanel" aria-label="Permainan BUMIRA" hidden>
+      <div class="scene-wrap" id="sceneWrap">
+        <canvas id="gameCanvas" width="1200" height="760" aria-label="Sungai desa dan area permainan"></canvas>
+
+        <div class="hud">
+          <div class="hud-brand">
+            <img class="hud-logo" src="../assets/bumira-mark.png" alt="">
+            <span><b>BUMIRA · RIVER CLEANUP</b><small>Jaga sungai tetap bersih</small></span>
+          </div>
+          <div class="hud-stats">
+            <div><small>SKOR</small><b id="score">0000</b></div>
+            <div><small>WAKTU</small><b id="time">01:30</b></div>
+            <div><small>TERKUMPUL</small><b id="collected">0 / 18</b></div>
+          </div>
+          <div class="hud-tools">
+            <button class="sound-toggle hud-sound" id="soundToggle" aria-label="Pengaturan suara">♫ Musik & Efek: ON</button>
+            <button class="fullscreen-toggle" id="fullscreenToggle" aria-label="Masuk layar penuh" title="Masuk layar penuh">
+              <svg class="icon-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" /></svg>
+              <svg class="icon-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M3 16h5v5M21 16h-5v5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="orientation-hint" id="orientationHint"><div class="rotate-symbol">↻</div><b>Putar HP ke posisi horizontal</b><small>Permainan akan dilanjutkan saat layar landscape.</small></div>
+        <div class="desktop-hint" id="desktopHint">TEKAN <kbd>SHIFT</kbd> ATAU TOMBOL TANGAN UNTUK MENGAMBIL</div>
+
+        <div class="joystick" id="joystick" aria-label="Joystick gerakan">
+          <div class="joystick-ring"><div class="joystick-knob" id="joystickKnob"></div></div><small>GERAK</small>
+        </div>
+        <button class="collect-btn" id="collectBtn" disabled aria-label="Ambil sampah">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 30V15c0-3 5-3 5 0v13-18c0-4 6-4 6 0v18-15c0-4 6-4 6 0v16-11c0-4 6-4 6 0v18l4-6c3-4 8 0 6 4L43 53c-2 4-6 6-11 6h-5c-5 0-9-3-11-7l-7-14c-2-5 4-8 7-4l3 5V30z"/></svg>
+          <span>AMBIL</span>
+        </button>
+
+        <div class="sort-overlay" id="sortOverlay" hidden>
+          <div class="sort-card">
+            <div class="sort-topline"><span class="sort-kicker">SAMPAH BERHASIL DIAMBIL</span><span class="sort-count" id="sortCount">01 / 18</span></div>
+            <div class="sort-item"><div class="sort-item-icon" id="itemPreview">🧴</div><div><small>KAMU MENEMUKAN</small><h2 id="itemName">Botol plastik</h2></div></div>
+            <p>Pilah sampah ini ke kategori yang tepat:</p>
+            <div class="sort-options">
+              <button data-sort="organik"><span>🍃</span><b>Organik</b><small>Pakan maggot BSF</small></button>
+              <button data-sort="nonorganik"><span>♻️</span><b>Nonorganik</b><small>Kerajinan & pajangan</small></button>
+              <button data-sort="residu"><span>🗑️</span><b>Residu</b><small>Penanganan terpisah</small></button>
+            </div>
+            <div class="sort-feedback" id="sortFeedback">Pilih salah satu kategori untuk melanjutkan.</div>
+          </div>
+        </div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-icon">🌿</div><div class="eyebrow">PETUALANGAN SELESAI</div>
+      <h2>Terima kasih sudah<br><em>menjaga sungai!</em></h2>
+      <div class="final-score" id="finalScore">0</div><p id="resultSummary"></p>
+      <div class="result-actions"><button class="primary-btn" id="againBtn">Main Lagi ↻</button><a class="secondary-btn" href="../index.html">Kembali ke BUMIRA</a></div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> BUMIRA · Bersama Merawat Bumi</footer>
+  <script src="game.js"></script>
+</body>
+</html>
